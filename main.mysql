@@ -323,3 +323,46 @@ VALUES (10001, 'Latte', 1),
 UPDATE orders SET order_total = 44.80 WHERE order_id = 10009;
 UPDATE orders SET order_total = 20.50 WHERE order_id = 10021;
 UPDATE orders SET order_total = 18.80 WHERE order_id = 10026;
+
+SELECT *
+FROM Employees
+WHERE Branch_Number = 2;
+
+UPDATE Employees
+SET Salary = 45000
+WHERE Salary < 45000;
+
+SELECT COUNT(*) AS Number_of_Branches
+FROM Locations
+WHERE State = 'FL';
+
+SELECT COUNT(*) AS Number_of_Pizzas
+FROM Products
+WHERE Category_Name = 'Pizza'
+AND Price = 9.20;
+
+SELECT Product_Name
+FROM Ingredients
+WHERE Ingredients LIKE '%milk%';
+
+SELECT Products.Product_Name, Products.Price
+FROM Products
+JOIN Ingredients
+ON Products.Product_Name = Ingredients.Product_Name
+WHERE Ingredients.Ingredients LIKE '%pistachio%';
+
+SELECT *
+FROM Orders
+WHERE Branch_Number = 1;
+
+SELECT Orders.*
+FROM Orders
+JOIN Order_Items
+ON Orders.Order_ID = Order_Items.Order_ID
+WHERE Orders.Order_Total > 17
+AND Order_Items.Product_Name = 'Latte';
+
+SELECT *
+FROM Orders
+WHERE Customer_Name = 'Amelia Foster';
+
