@@ -1,0 +1,35 @@
+USE Bakery;
+
+DROP VIEW IF EXISTS Branch3_Staff;
+CREATE VIEW Branch3_Staff
+AS SELECT *
+   FROM Employees
+   WHERE Branch_Number = 3;
+
+DROP VIEW IF EXISTS Staff_Directory;
+CREATE VIEW Staff_Directory
+AS SELECT Employee_ID, Name, Phone_Number, Branch_Number
+   FROM Employees;
+
+DROP VIEW IF EXISTS Branch_Sales;
+CREATE VIEW Branch_Sales (Branch_Number, City, Number_of_Orders, Total_Sales, Average_Order)
+AS SELECT Locations.Branch_Number, Locations.City, COUNT(Orders.Order_ID),
+          SUM(Orders.Order_Total), ROUND(AVG(Orders.Order_Total), 2)
+   FROM Locations
+   JOIN Orders
+   ON Locations.Branch_Number = Orders.Branch_Number
+   GROUP BY Locations.Branch_Number, Locations.City;
+
+DROP VIEW IF EXISTS Order_Details;
+CREATE VIEW Order_Details (Order_ID, Order_Date, Customer_Name, Branch_City,
+                           Product_Name, Category_Name, Price, Quantity, Line_Total)
+AS SELECT Orders.Order_ID, Orders.Date, Orders.Customer_Name, Locations.City,
+          Order_Items.Product_Name, Products.Category_Name, Products.Price,
+          Order_Items.Quantity, Products.Price * Order_Items.Quantity
+   FROM Orders
+   JOIN Order_Items
+   ON Orders.Order_ID = Order_Items.Order_ID
+   JOIN Products
+   ON Order_Items.Product_Name = Products.Product_Name
+   JOIN Locations
+   ON Orders.Branch_Number = Locations.Branch_Number;
